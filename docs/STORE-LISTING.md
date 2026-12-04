@@ -80,9 +80,33 @@ Upload in this order, from `docs/screenshots/`. The demo site in the pictures is
 | `editor.png` | Color, font styles, text case, hidden elements and code in one editor |
 | `library.png` | Switch looks on and off, and import or export them |
 
-## Notes to reviewer
+## Notes to reviewer: short versions
 
-Paste into the "Notes to Reviewer" box. The source zip is made by `npm run source`.
+Use these if the "Notes to Reviewer" box has a character limit. Try the medium one first; if the form still rejects it, use the minimal one.
+
+### Medium
+
+```text
+Restyles sites: color filter, fonts, hide elements, user CSS/JS. Looks are saved in storage.local.
+
+TEST: open example.com, click the toolbar button, "Create a look"; sliders change the page live. Alt+Shift+B opens the sidebar: "Pick elements", click to hide (Ctrl+Z undo, Esc done). JS tab > Allow (grant it from the sidebar; the popup closes on the prompt), then e.g. document.body.style.outline = "4px solid red". Library: grid button > Export all / Import.
+
+PERMISSIONS: <all_urls> host + content script: applies the user's looks on the sites they chose (one <style>; an overlay while picking). storage: saves looks. menus: one right-click item. Optional userScripts: runs JS the user wrote, asked for on "Allow"; no remote code; imported looks with JS start switched off.
+
+DATA: none. No fetch/XHR/eval/new Function/innerHTML in src/. The 3 innerHTML lint warnings are inside Preact. Desktop only; the Android warning does not apply.
+
+BUILD: Node 26.13.1, npm 10.2.4: npm ci && npm run build -> dist/. esbuild, unminified; only Preact 10.29.8 (MIT) is bundled. See README "Building from source".
+```
+
+### Minimal
+
+```text
+Site restyling add-on (color filters, fonts, hide elements, user CSS/JS), saved per site in storage.local. Test: open any site, toolbar button > Create a look; Alt+Shift+B opens the sidebar (Pick elements to hide; JS tab > Allow). <all_urls>: applies the user's looks on chosen sites. userScripts (optional): runs JS the user wrote, no remote code, imported JS starts off. No data collected, no network calls. innerHTML warnings are Preact internals. Desktop only. Build: npm ci && npm run build (esbuild, unminified); see README.
+```
+
+## Notes to reviewer: full version
+
+Only use this if the box takes long text. The source zip is made by `npm run source`.
 
 ```text
 Sitewear lets a user restyle websites: color filters, font and text size, hiding elements, and custom CSS or JavaScript the user writes. Looks are saved per site in storage.local and applied on later visits.
