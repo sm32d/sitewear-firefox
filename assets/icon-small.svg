@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="#6D4AE0" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Small-size version of the icon: heavier strokes and no fine detail so it stays clear at 16px. -->
+  <path d="M12.9 6a3.1 3.1 0 1 1 3.1 3.1V12"/>
+  <path d="M3.6 18 16 12l12.4 6"/>
+  <rect x="6" y="16.2" width="20" height="14" rx="2.6" fill="#B9AAF7"/>
+  <path d="M6 21.4h20"/>
+</svg>
