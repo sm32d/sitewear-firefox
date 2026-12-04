@@ -4,6 +4,24 @@ Give any website your own look. Sitewear is a Firefox add-on that lets you chang
 
 Everything stays on your computer. Sitewear makes no network requests and has no account, analytics or sync.
 
+![The same article before and after applying a look: a light page with a cookie banner and an ad becomes a dark page with a serif font and no banner or ad.](docs/screenshots/before-after.png)
+
+## Screenshots
+
+**The toolbar popup**, in Firefox's light and dark themes. Drag the color wheel and the page changes as you go.
+
+![The Sitewear popup in a light and a dark theme, showing the color wheel, brightness and contrast sliders, and the Shuffle button.](docs/screenshots/popup.png)
+
+**The full editor**, shown here in the sidebar: color, font styles, text size and case, hidden elements, and a CSS and JavaScript editor.
+
+<img src="docs/screenshots/editor.png" alt="The Sitewear editor from top to bottom: color wheel, sliders, font style tiles, text size, text case, hidden elements and a code editor." width="320">
+
+**The library**, where you switch looks on and off and import or export them.
+
+![The Sitewear library listing two looks, with Import and Export all buttons.](docs/screenshots/library.png)
+
+The demo site is made up.
+
 ## What you can do
 
 | | |

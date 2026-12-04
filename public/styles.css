@@ -2,7 +2,8 @@
 :root {
   color-scheme: light dark;
   --bg: light-dark(oklch(0.985 0.006 285), oklch(0.205 0.016 285));
-  --surface: light-dark(oklch(1 0 0), oklch(0.25 0.018 285));
+  /* hue stays 285 even at zero chroma, so color-mix(in oklch) tints toward violet, not pink */
+  --surface: light-dark(oklch(1 0 285), oklch(0.25 0.018 285));
   --line: light-dark(oklch(0.91 0.01 285), oklch(0.33 0.02 285));
   --text: light-dark(oklch(0.26 0.02 285), oklch(0.95 0.006 285));
   --muted: light-dark(oklch(0.48 0.02 285), oklch(0.74 0.015 285));
