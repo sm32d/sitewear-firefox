@@ -18,7 +18,7 @@ const options = {
   outdir: "dist",
   bundle: true,
   format: "iife",
-  target: "firefox128",
+  target: "firefox140",
   jsx: "automatic",
   jsxImportSource: "preact",
   sourcemap: true,

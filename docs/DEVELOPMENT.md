@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Firefox 128 or newer
+- Firefox 140 or newer
 - Node.js (LTS) and npm
 
 ## Commands
@@ -17,6 +17,7 @@
 | `npm test` | Run the unit tests (Node's built-in test runner). |
 | `npm run icons` | Rebuild `public/icons/` from the artwork in `assets/`. Only needed when the artwork changes. |
 | `npm run package` | Build, then create a `.zip` in `web-ext-artifacts/` for submission. |
+| `npm run source` | Make the source-code zip that addons.mozilla.org asks for, from the last commit. Refuses to run with uncommitted changes. |
 
 A normal loop is `npm run watch` in one terminal and `npm start` in another.
 
@@ -91,7 +92,9 @@ Rules to keep when changing it: never reuse imported ids, keep JavaScript import
 
 ## Before publishing
 
-- Add a license file and the matching `license` field in `package.json`.
-- Replace the add-on id in `public/manifest.json` (`sitewear@example.local`) with one you own.
+- The license is GPL-3.0 (`LICENSE`, and `"license": "GPL-3.0-only"` in `package.json`). Pick the same license in the submission form.
+- The add-on id in `public/manifest.json` is `sitewear@sume.uk`. It identifies the listing and cannot be changed after the first submission.
+- The manifest declares `data_collection_permissions: { "required": ["none"] }` because Sitewear collects and sends no data. Keep it accurate: if you ever add anything that sends data off the device, change this and the privacy statements in the README before releasing.
 - Check the name is free on addons.mozilla.org and is not someone else's trademark.
-- Run `npm run package` and submit the zip.
+- Raise `version` in both `package.json` and `public/manifest.json`, and commit everything.
+- Run `npm run package` for the add-on zip and `npm run source` for the source zip, then upload both. The source zip is made from the last commit, so it matches the build.

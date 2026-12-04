@@ -1,0 +1,4 @@
+# Left out of the source zip made by `npm run source` (git archive). Everything else is included.
+.gitattributes export-ignore
+.impeccable/ export-ignore
+docs/screenshots/ export-ignore

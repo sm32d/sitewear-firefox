@@ -36,7 +36,7 @@ The demo site is made up.
 
 ## Install
 
-Sitewear is not on addons.mozilla.org yet. To try it from source you need Firefox 128 or newer and [Node.js](https://nodejs.org) (LTS).
+Sitewear is not on addons.mozilla.org yet. To try it from source you need Firefox 140 or newer and [Node.js](https://nodejs.org) (LTS).
 
 ```powershell
 npm install
@@ -116,8 +116,39 @@ Sitewear stores your looks in Firefox's local extension storage and never sends 
 
 **The add-on disappeared after restarting Firefox.** Temporary add-ons are removed on restart. Load Sitewear again from `dist/manifest.json`. If you started it with `npm start`, that profile was temporary and its looks are gone.
 
+## Building from source
+
+This section is for anyone who wants to check that the add-on matches its source, including the reviewers at addons.mozilla.org.
+
+**You need** Node.js (LTS) and npm. The submitted build was made with Node.js 26.13.1 and npm 10.2.4, on Windows 11.
+
+```powershell
+npm ci
+npm run build
+```
+
+`npm ci` installs the exact versions in `package-lock.json`. `npm run build` writes the add-on to `dist/`, and `dist/` is the folder that gets zipped and submitted. Run `npm run package` to build and zip it in one step (the zip goes to `web-ext-artifacts/`).
+
+What the build does:
+
+- [esbuild](https://esbuild.github.io) compiles the TypeScript in `src/` and bundles each entry point into one JavaScript file in `dist/`. The entry points are listed in `build.mjs`.
+- Nothing is minified or obfuscated. Each bundle has a source map next to it (`*.js.map`).
+- Everything in `public/` is copied to `dist/` unchanged. That includes `manifest.json`, the HTML pages, the stylesheet and the icon PNGs.
+- The one third-party library in the add-on is [Preact](https://preactjs.com) (MIT), which esbuild bundles from `node_modules`. The other dependencies are build and test tools and are not shipped.
+- The build makes no network requests after `npm ci`.
+
+Building twice from a clean copy of the source gives byte-identical files in `dist/`.
+
+The icon PNGs in `public/icons/` are generated from the artwork in `assets/` by `npm run icons`. That step uses [sharp](https://sharp.pixelplumbing.com) and is not part of the normal build, because the PNGs are already committed.
+
+`npm run source` makes the zip of the source code that addons.mozilla.org asks for, from the last commit. It refuses to run if you have uncommitted changes, so the zip always matches what you built.
+
 ## More documentation
 
 - [User guide](docs/USER-GUIDE.md): a step-by-step walkthrough with examples.
 - [File format](docs/FILE-FORMAT.md): what an exported file contains and the limits applied on import.
 - [Development](docs/DEVELOPMENT.md): how the code is organized, how to build, test and contribute.
+
+## License
+
+Sitewear is released under the GNU General Public License v3.0. See [LICENSE](LICENSE). The bundled Preact library is MIT licensed.

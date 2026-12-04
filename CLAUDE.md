@@ -1,0 +1,5 @@
+- Tell the user that data created under `npm start` is lost when the window closes.
+- Run `npm run source` only after committing; it builds the zip from the last commit.
+- When changing the version, update both `package.json` and `public/manifest.json`, then commit.
+- Never change the add-on id in `public/manifest.json`; it cannot be changed after the first submission.
+- Keep new icons on the 24px grid with 1.75 stroke and round caps.

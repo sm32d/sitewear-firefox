@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Give any website your own look: colors, fonts, hidden elements, custom CSS and JS. A Firefox add-on.",
   "private": true,
+  "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
@@ -11,7 +12,8 @@
     "icons": "node scripts/make-icons.mjs",
     "test": "node --test --experimental-strip-types test/*.test.ts",
     "start": "web-ext run --source-dir dist",
-    "package": "npm run build && web-ext build --source-dir dist --overwrite-dest"
+    "package": "npm run build && web-ext build --source-dir dist --overwrite-dest",
+    "source": "node scripts/make-source.mjs"
   },
   "dependencies": {
     "preact": "^10.24.0"
