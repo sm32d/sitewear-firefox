@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sitewear: give any website your own look</title>
+  <meta name="description" content="Sitewear is a Firefox add-on that changes how websites look: colors, fonts, text size, hidden clutter. Saved per site, kept on your device.">
+  <link rel="canonical" href="https://sitewear.sume.uk/">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="theme-color" content="#5b3fd6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sitewear: give any website your own look">
+  <meta property="og:description" content="Change colors, fonts and text size, hide parts of a page, and keep it that way on every visit. A Firefox add-on.">
+  <meta property="og:url" content="https://sitewear.sume.uk/">
+  <meta property="og:image" content="https://sitewear.sume.uk/img/before-after.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M9 15h.01M15 15h.01M12 12h.01"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-color" viewBox="0 0 24 24"><path d="M12 3c3.5 4 6 6.8 6 10a6 6 0 0 1-12 0c0-3.2 2.5-6 6-10z"/></symbol>
+      <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V4.5h14V7M12 4.5V20M9 20h6"/></symbol>
+      <symbol id="i-hide" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7a13 13 0 0 1-2.6 3.6"/><path d="M6.5 6.6A13 13 0 0 0 2.5 12c1 2.5 4.5 7 9.5 7a9.7 9.7 0 0 0 4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    </defs>
+  </svg>
+  <style>.icon { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }</style>
+
+  <div class="hero on-brand">
+    <div class="wrap">
+      <header class="site-head">
+        <a class="brand" href="/"><img src="img/icon-128.png" alt="" width="32" height="32">Sitewear</a>
+        <nav aria-label="Main">
+          <a href="https://github.com/sm32d/sitewear-firefox/blob/main/docs/USER-GUIDE.md">Guide</a>
+          <a href="https://github.com/sm32d/sitewear-firefox">GitHub</a>
+          <a class="btn btn-light btn-sm" href="https://addons.mozilla.org/en-GB/firefox/addon/sitewear/">Add to Firefox</a>
+        </nav>
+      </header>
+
+      <main id="main" class="hero-grid">
+        <div>
+          <h1>Give any website your own look.</h1>
+          <p class="lede">Sitewear remembers how you like each site: its colors, its font, its text size, and what to hide. Change this page to see how it works.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light btn-lg" href="https://addons.mozilla.org/en-GB/firefox/addon/sitewear/">Add to Firefox</a>
+            <a class="btn btn-line btn-lg" href="#how">See what it changes</a>
+          </div>
+          <p class="hero-note">Free and open source. Firefox 140 or newer, on desktop.</p>
+        </div>
+
+        <aside class="panel" aria-labelledby="panel-title">
+          <div class="panel-head">
+            <img src="img/icon-128.png" alt="" width="24" height="24">
+            <h2 id="panel-title">This page's look</h2>
+          </div>
+          <p class="panel-sub">A working copy of the add-on's editor.</p>
+
+          <div class="wheel-wrap">
+            <div class="wheel" id="wheel" role="application" tabindex="0" aria-label="Color wheel. Arrow left and right change hue, up and down change saturation.">
+              <div class="wheel-dot" id="dot"></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <button class="btn btn-brand" id="shuffle" type="button">
+              <svg class="icon dice-icon" id="dice" aria-hidden="true"><use href="#i-dice"/></svg>Shuffle
+            </button>
+            <button class="btn btn-quiet" id="undo" type="button" disabled aria-label="Undo shuffle"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button>
+            <button class="btn btn-quiet" id="reset" type="button">Reset</button>
+          </div>
+
+          <div class="field">
+            <div class="field-label" id="case-label">Text case</div>
+            <div class="seg" role="radiogroup" aria-labelledby="case-label" id="case">
+              <button type="button" role="radio" aria-checked="true" data-case="none">Normal</button>
+              <button type="button" role="radio" aria-checked="false" data-case="lowercase">lower</button>
+              <button type="button" role="radio" aria-checked="false" data-case="uppercase">UPPER</button>
+              <button type="button" role="radio" aria-checked="false" data-case="capitalize">Title</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="size"><span>Text size</span><span id="size-out">100%</span></label>
+            <input id="size" type="range" min="90" max="150" step="1" value="100">
+          </div>
+
+          <p class="readout" id="readout" role="status" aria-live="polite">Drag the wheel, roll the dice, or change the case and size.</p>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <section class="proof" id="how">
+    <div class="wrap">
+      <h2 class="measure">A cookie banner, an ad and a glaring white page. Fixed once, for good.</h2>
+      <p class="section-lede">Make a look for a site and Sitewear applies it every time you come back. The pictures below are a made-up news site.</p>
+      <figure>
+        <img src="img/before-after.png" width="1180" height="500" alt="The same article before and after applying a look: a light page with a cookie banner and an ad becomes a dark page with a serif font and no banner or ad.">
+        <figcaption>Before, and after a look called "Night reading": dark colors, a serif font, and the banner and ad hidden.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap features-grid">
+      <figure class="features-shot">
+        <img src="img/editor.png" width="640" height="1700" alt="The Sitewear editor from top to bottom: color wheel, sliders, font style tiles, text size, text case, hidden elements and a code editor.">
+        <figcaption>The editor, in Firefox's sidebar.</figcaption>
+      </figure>
+      <div>
+        <h2>Everything about how a site looks, in one small editor.</h2>
+        <ul class="feature-list">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-color"/></svg>
+            <div><h3>Color</h3><p>Drag the wheel to shift hue and saturation. Adjust brightness and contrast. Smart invert makes a bright site dark while photos and video keep their natural colors.</p></div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-type"/></svg>
+            <div><h3>Font</h3><p>Pick a style from samples shown in their own typeface, so you never need to know a font's name. Scale text from 90 to 150 percent, and show it in lowercase, UPPERCASE or Title Case.</p></div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-hide"/></svg>
+            <div><h3>Hide</h3><p>Press Pick elements, then click the cookie banner, the sidebar, the pop-up. It disappears and stays gone. Ctrl+Z brings it back.</p></div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg>
+            <div><h3>Shuffle</h3><p>Not sure where to start? The dice rolls a new color, font, size and case in one click, like the panel at the top of this page. Undo restores the last look.</p></div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+            <div><h3>Code</h3><p>When you want full control, write your own CSS or JavaScript. JavaScript needs one extra permission, which Sitewear asks for only when you press Allow.</p></div>
+          </li>
+        </ul>
+        <ul class="more">
+          <li>Several looks per site</li>
+          <li>Switch a look off without deleting it</li>
+          <li>Back up and share looks as a file</li>
+          <li>Imported JavaScript starts switched off</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-night" id="privacy">
+    <div class="wrap">
+      <h2>Your looks never leave your computer.</h2>
+      <p class="section-lede">Sitewear has no server to send them to.</p>
+      <ul class="facts">
+        <li><h3>No network requests</h3><p>The add-on never connects to anything. It has no analytics and no tracking.</p></li>
+        <li><h3>No account</h3><p>Nothing to sign up for or sync. Move looks between computers with an exported file.</p></li>
+        <li><h3>Open source</h3><p>Every line is public under the GPL-3.0 license, so you can read exactly what it does.</p></li>
+      </ul>
+      <div class="perm">
+        <p class="perm-title">What it asks for, and why</p>
+        <dl>
+          <dt>Access to all websites</dt><dd>To apply your looks on the sites you choose. A look only applies where you set it, but Firefox needs this to run on any site you pick later.</dd>
+          <dt>Storage</dt><dd>To save your looks in Firefox on your computer.</dd>
+          <dt>Context menus</dt><dd>For one right-click item: "Change this site's look".</dd>
+          <dt>User scripts (optional)</dt><dd>Only if you use the JavaScript tab, and only when you press Allow.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Which sites does it work on?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Almost any regular website. It can't change Firefox's own pages: about: pages, the add-ons site, and the PDF viewer.</p>
+        </details>
+        <details>
+          <summary>Does it work on Android?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Not yet. Sitewear is for Firefox on desktop for now.</p>
+        </details>
+        <details>
+          <summary>Is running my own JavaScript safe?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>It is optional and off until you press Allow. A look you import that contains JavaScript arrives switched off, so you can read the code before you turn it on. Only import files from people you trust.</p>
+        </details>
+        <details>
+          <summary>How do I move my looks to another computer?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Open the library, press Export all, and save the file. On the other computer, press Import and choose it. Imported looks are added next to yours and never overwrite them.</p>
+        </details>
+        <details>
+          <summary>Why does it ask for access to all websites?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Firefox has no way to grant access only to sites you haven't picked yet. A look runs only on the sites you set it for, and nothing leaves your computer.</p>
+        </details>
+        <details>
+          <summary>Something is broken. Where do I report it?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Open an issue on <a href="https://github.com/sm32d/sitewear-firefox/issues">GitHub</a>. Say which site, and what you expected to see.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close on-brand">
+    <div class="wrap">
+      <h2>Make the web look like yours.</h2>
+      <p>Pick a site you visit every day and change one thing about it.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light btn-lg" href="https://addons.mozilla.org/en-GB/firefox/addon/sitewear/">Add to Firefox</a>
+        <a class="btn btn-line btn-lg" href="https://github.com/sm32d/sitewear-firefox">View the source</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="/"><img src="img/icon-128.png" alt="" width="32" height="32">Sitewear</a>
+      <nav aria-label="Footer">
+        <a href="https://github.com/sm32d/sitewear-firefox/blob/main/docs/USER-GUIDE.md">User guide</a>
+        <a href="https://github.com/sm32d/sitewear-firefox/issues">Report a problem</a>
+        <a href="https://github.com/sm32d/sitewear-firefox/blob/main/LICENSE">GPL-3.0 license</a>
+      </nav>
+      <small>Firefox is a trademark of the Mozilla Foundation. Sitewear is an independent project and is not affiliated with Mozilla.</small>
+    </div>
+  </footer>
+
+  <script src="page.js"></script>
+</body>
+</html>

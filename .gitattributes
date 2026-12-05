@@ -4,3 +4,4 @@
 docs/screenshots/ export-ignore
 CLAUDE.md export-ignore
 docs/STORE-LISTING.md export-ignore
+site/ export-ignore

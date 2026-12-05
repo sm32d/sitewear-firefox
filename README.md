@@ -36,7 +36,9 @@ The demo site is made up.
 
 ## Install
 
-Sitewear is not on addons.mozilla.org yet. To try it from source you need Firefox 140 or newer and [Node.js](https://nodejs.org) (LTS).
+**[Get Sitewear on Firefox Add-ons](https://addons.mozilla.org/en-GB/firefox/addon/sitewear/)** (needs Firefox 140 or newer).
+
+To try it from source instead, you need Firefox 140 or newer and [Node.js](https://nodejs.org) (LTS).
 
 ```powershell
 npm install
@@ -46,7 +48,7 @@ npm start
 
 `npm start` opens a separate Firefox window with Sitewear loaded as a temporary add-on. That window uses a throwaway profile, so looks you create there are gone when you close it. Export them first if you want to keep them.
 
-To use it in your everyday Firefox, build, then open `about:debugging`, choose **This Firefox**, click **Load Temporary Add-on**, and select `dist/manifest.json`. Firefox removes temporary add-ons when it closes, so you need to load it again after each restart until Sitewear is published. Your looks stay in your profile between loads.
+To use it in your everyday Firefox, build, then open `about:debugging`, choose **This Firefox**, click **Load Temporary Add-on**, and select `dist/manifest.json`. Firefox removes temporary add-ons when it closes, so you need to load it again after each restart. Your looks stay in your profile between loads. For everyday use, install from Firefox Add-ons above instead.
 
 ## Use it
 
